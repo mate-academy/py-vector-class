@@ -2,10 +2,9 @@ import math
 
 
 class Vector:
-
-    def __init__(self, x: float, y: float) -> None:
-        self.x = x
-        self.y = y
+    def __init__(self, x_coord: float, y_coord: float) -> None:
+        self.x = x_coord
+        self.y = y_coord
 
     def __repr__(self) -> str:
         return f"Vector({self.x}, {self.y})"
@@ -41,9 +40,9 @@ class Vector:
         cls, start_point: tuple, end_point: tuple
     ) -> "Vector":
         """Cria um vetor do ponto inicial até o ponto final."""
-        x = end_point[0] - start_point[0]
-        y = end_point[1] - start_point[1]
-        return cls(x, y)
+        diff_x = end_point[0] - start_point[0]
+        diff_y = end_point[1] - start_point[1]
+        return cls(diff_x, diff_y)
 
     def get_length(self) -> float:
         """Retorna o comprimento do vetor."""
@@ -60,6 +59,7 @@ class Vector:
         )
 
     def angle_between(self, other: "Vector") -> int:
+        """Retorna o ângulo entre os vetores, em graus inteiros."""
         dot = self * other
         lengths = self.get_length() * other.get_length()
         if lengths == 0:
@@ -69,6 +69,7 @@ class Vector:
         return round(math.degrees(math.acos(cos_a)))
 
     def get_angle(self) -> int:
+        """Retorna o ângulo entre o vetor e o eixo X positivo."""
         return round(math.degrees(math.atan2(self.y, self.x)))
 
     def rotate(self, degrees: int) -> "Vector":
