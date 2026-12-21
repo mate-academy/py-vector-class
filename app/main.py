@@ -65,7 +65,12 @@ class Vector:
         return round(math.degrees(math.acos(cos_a)))
 
     def get_angle(self) -> int:
-        return round(math.degrees(math.atan2(self.y, self.x)))
+        length = self.get_length()
+        if length == 0:
+            return 0
+        cos_a = self.y / length
+        cos_a = max(-1.0, min(1.0, cos_a))
+        return round(math.degrees(math.acos(cos_a)))
 
     def rotate(self, degrees: int) -> "Vector":
         radians = math.radians(degrees)
