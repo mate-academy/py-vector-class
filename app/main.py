@@ -63,4 +63,3 @@ class Vector:
         r_x = self.x * cos_radians - self.y * sin_radians
         r_y = (self.x * sin_radians + self.y * cos_radians)
         return Vector(r_x, r_y)
-
