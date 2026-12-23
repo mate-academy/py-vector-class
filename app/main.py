@@ -62,16 +62,3 @@ class Vector:
 
     def get_angle(self: Vector) -> int:
         return round(math.degrees(math.atan2(abs(self.x), self.y)))
-
-vector1 = Vector(-3, -4).rotate(233)
-print(vector1.x, vector1.y)  # Output: 32.86 8.57
-"""
-@pytest.mark.parametrize(
-    'coords_1,degrees,coords_2',
-    [
-        ((33, 8), 1, (32.86, 8.57)),
-        ((0, 10.44), 45, (-7.38, 7.38)),
-        ((-3, -4), 233, (-1.39, 4.8))
-    ]
-)
-"""
