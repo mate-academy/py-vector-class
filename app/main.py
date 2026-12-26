@@ -20,10 +20,15 @@ class Vector:
     __rmul__ = __mul__
 
     @classmethod
-    def create_by_two_points(
-        cls, start: "Vector", end: "Vector"
+    def create_vector_by_two_points(
+        cls, start_point: tuple, end_point: tuple
     ) -> "Vector":
-        return cls(end.x - start.x, end.y - start.y)
+        return cls(
+            end_point[0] - start_point[0],
+            end_point[1] - start_point[1],
+        )
+
+    create_by_two_points = create_vector_by_two_points
 
     def get_length(self) -> float:
         return math.hypot(self.x, self.y)
